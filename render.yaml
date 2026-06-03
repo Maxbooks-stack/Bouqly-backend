@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: bouqly-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ALLOW_ALL_ORIGINS
+        value: "true"
+      - key: GOOGLE_BOOKS_KEY
+        sync: false
